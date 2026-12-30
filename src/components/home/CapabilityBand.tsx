@@ -1,4 +1,5 @@
 import { EditorialMarker } from "@/components/home/EditorialMarker";
+import SpotlightCard from "@/components/motion/react-bits/SpotlightCard";
 import { capabilityBand } from "@/data/skills";
 
 export function CapabilityBand() {
@@ -18,8 +19,12 @@ export function CapabilityBand() {
       <ol className="capability-band-grid">
         {capabilityBand.map((capability, index) => (
           <li key={capability}>
-            <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-            <strong>{capability}</strong>
+            <SpotlightCard spotlightColor="#5b82ff" intensity={0.55} spotlightSize={220} proximity={140}>
+              <span className="capability-index" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <strong>{capability}</strong>
+            </SpotlightCard>
           </li>
         ))}
       </ol>

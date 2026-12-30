@@ -5,8 +5,10 @@ import {
   Newsreader,
 } from "next/font/google";
 import "./globals.css";
+import "./motion.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { MotionRoot } from "@/components/motion/MotionRoot";
 import { profile } from "@/data/profile";
 
 const dmSans = DM_Sans({
@@ -117,9 +119,16 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
+      suppressHydrationWarning
       className={`${dmSans.variable} ${ibmPlexMono.variable} ${newsreader.variable} scroll-smooth`}
     >
       <body className="min-h-screen bg-navy-950 font-body text-slate-300 antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'matchMedia("(prefers-reduced-motion: reduce)").matches||(document.documentElement.dataset.motion="pending")',
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -137,6 +146,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <MotionRoot />
       </body>
     </html>
   );

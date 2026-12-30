@@ -9,6 +9,7 @@ import {
 } from "@/data/projects";
 import { ProjectAnalyticalSignature } from "@/components/project/ProjectAnalyticalSignature";
 import { ProjectChapterNav } from "@/components/project/ProjectChapterNav";
+import { ProjectMotion } from "@/components/motion/ProjectMotion";
 import { ProjectImageLightbox } from "@/components/project/ProjectImageLightbox";
 
 const projectImages: Record<string, string> = {
@@ -519,6 +520,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         <TransparencyChapter project={project} />
         <WorkClose project={project} nextProject={nextProject} />
       </div>
+      <ProjectMotion />
     </article>
   );
 }

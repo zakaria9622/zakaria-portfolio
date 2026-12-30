@@ -3,6 +3,7 @@ import Link from "next/link";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { EditorialMarker } from "@/components/home/EditorialMarker";
 import { ProfileSnapshot } from "@/components/home/ProfileSnapshot";
+import { DeviationField } from "@/components/motion/DeviationField";
 import { profile } from "@/data/profile";
 import { skillsStrip } from "@/data/skills";
 
@@ -28,6 +29,7 @@ export function ExecutiveHero() {
 
       <div className="editorial-hero-grid">
         <div className="editorial-hero-copy">
+          <DeviationField />
           <p className="editorial-byline">{profile.name}</p>
           <h1 id="home-hero-title">{profile.headline}</h1>
 

@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Maximize2, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { smoothScroll } from "@/lib/smoothScroll";
 
 type ProjectImageLightboxProps = {
   src: string;
@@ -35,10 +36,12 @@ export function ProjectImageLightbox({ src, alt, caption, triggerLabel }: Projec
       if (event.key === "Tab") { event.preventDefault(); closeButtonRef.current?.focus(); }
     };
     document.body.style.overflow = "hidden";
+    smoothScroll.pause();
     window.addEventListener("keydown", handleKeyDown);
     requestAnimationFrame(() => closeButtonRef.current?.focus());
     return () => {
       document.body.style.overflow = previousOverflow;
+      smoothScroll.resume();
       window.removeEventListener("keydown", handleKeyDown);
       trigger?.focus();
     };

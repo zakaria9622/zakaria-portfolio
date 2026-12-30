@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { EditorialMarker } from "@/components/home/EditorialMarker";
+import Magnet from "@/components/motion/react-bits/Magnet";
 import { profile } from "@/data/profile";
 
 export function ContactCommandBar() {
@@ -27,17 +28,25 @@ export function ContactCommandBar() {
         </div>
 
         <div className="editorial-contact-actions">
-          <a
-            href={`mailto:${profile.email}`}
-            className="editorial-contact-email"
+          <Magnet
+            padding={70}
+            magnetStrength={14}
+            maxOffset={14}
+            tilt={2}
+            style={{ display: "block" }}
           >
-            <span>
-              <Mail aria-hidden="true" />
-              Écrire par e-mail
-            </span>
-            <strong>{profile.email}</strong>
-            <ArrowUpRight aria-hidden="true" />
-          </a>
+            <a
+              href={`mailto:${profile.email}`}
+              className="editorial-contact-email"
+            >
+              <span>
+                <Mail aria-hidden="true" />
+                Écrire par e-mail
+              </span>
+              <strong>{profile.email}</strong>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </Magnet>
 
           <div className="editorial-contact-socials">
             <a

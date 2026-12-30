@@ -7,6 +7,8 @@ import { CaseStudySpotlight } from "@/components/home/CaseStudySpotlight";
 import { SkillProofMatrix } from "@/components/home/SkillProofMatrix";
 import { ProcessTimeline } from "@/components/home/ProcessTimeline";
 import { ContactCommandBar } from "@/components/home/ContactCommandBar";
+import { HomeMotion } from "@/components/motion/HomeMotion";
+import { MethodMarquee } from "@/components/motion/MethodMarquee";
 import { CinematicPortfolioLayer } from "@/components/home/CinematicPortfolioLayer";
 
 export const metadata: Metadata = {
@@ -20,6 +22,7 @@ export default function Home() {
     <div className="editorial-home">
       <CinematicPortfolioLayer />
       <ExecutiveHero />
+      <MethodMarquee />
       <CapabilityBand />
       <ExperienceTimeline />
       <CaseStudySpotlight />
@@ -29,6 +32,7 @@ export default function Home() {
         <EducationSection />
         <ContactCommandBar />
       </div>
+      <HomeMotion />
     </div>
   );
 }

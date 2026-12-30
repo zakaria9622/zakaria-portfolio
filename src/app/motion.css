@@ -1,0 +1,305 @@
+/* Couche d'animation. Les animations elles-mêmes vivent dans src/components/motion. */
+
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
+/* Avant l'hydratation : le hero attend son entrée au lieu d'apparaître puis de sauter.
+   Si le JavaScript n'arrive pas, tout s'affiche au bout de 2,5 s. */
+@keyframes motion-failsafe {
+  to { visibility: visible; }
+}
+
+html[data-motion="pending"] :is(
+  .editorial-hero-masthead,
+  .editorial-hero-copy > *,
+  .profile-snapshot,
+  .project-hero-masthead,
+  .project-hero-title > *,
+  .project-hero-brief > *,
+  .project-hero-record
+) {
+  visibility: hidden;
+  animation: motion-failsafe 0s 2.5s forwards;
+}
+
+/* Masques de lignes : une marge interne évite de rogner jambages et accents. */
+.motion-line-mask {
+  top: -0.14em;
+  margin: 0 -0.08em -0.34em;
+  padding: 0.14em 0.08em 0.2em;
+}
+
+/* Libellé animé (DecryptedText) : seul le numéro garde son cadre */
+.editorial-marker > span + span {
+  display: inline-block;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+/* Progression de lecture */
+.motion-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  background: var(--editorial-signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Rideau entre les pages : un histogramme qui se remplit puis se vide */
+.motion-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  pointer-events: none;
+}
+
+.motion-curtain > i {
+  flex: 1;
+  margin-right: -1px;
+  background: var(--editorial-ink);
+  transform: scaleY(0);
+}
+
+.motion-curtain > i:nth-child(4) {
+  background: var(--editorial-signal);
+}
+
+/* Nuage de points du hero */
+.editorial-hero-copy {
+  position: relative;
+}
+
+.editorial-hero-copy > :not(.deviation-field) {
+  position: relative;
+  z-index: 1;
+}
+
+.deviation-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Bandeau méthode */
+.motion-marquee {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--editorial-signal);
+  color: white;
+  padding-block: clamp(0.9rem, 1.8vw, 1.6rem);
+}
+
+.motion-marquee .motion-marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 4.4vw, 4.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.motion-marquee .motion-marquee-track > span {
+  flex-shrink: 0;
+}
+
+/* Rubrique active et survols du menu */
+.editorial-desktop-nav > a {
+  position: relative;
+}
+
+.editorial-desktop-nav > a:not(.editorial-header-cv)::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--editorial-signal);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-desktop-nav > a[aria-current]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Cellules de compétences (SpotlightCard) */
+.capability-band-grid > li {
+  padding: 0;
+}
+
+.capability-band-grid .spotlight-card {
+  display: flex;
+  height: 100%;
+  min-height: inherit;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 1.1rem 1.15rem 1.25rem;
+}
+
+.capability-band-grid .spotlight-card__border {
+  display: none;
+}
+
+.capability-band-grid .capability-index {
+  color: #8c8f88;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+}
+
+.capability-band-grid > li:nth-child(4n + 1) .capability-index {
+  color: #e4a464;
+}
+
+.capability-band-grid .spotlight-card > strong {
+  color: var(--editorial-paper);
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Traits de progression : parcours et méthode */
+.career-chapter-index,
+.decision-method-copy {
+  position: relative;
+}
+
+.career-chapter-index::after,
+.decision-method-copy::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 3px;
+  background: var(--editorial-signal);
+  content: "";
+  transform: scaleY(var(--step-progress, 0));
+  transform-origin: top;
+}
+
+.career-chapter-index::after {
+  right: -2px;
+  left: auto;
+  transform: scaleY(var(--chapter-progress, 0));
+}
+
+.is-decision .decision-method-copy::before {
+  background: #8ca7ff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Boutons : l'aplat monte depuis le bas */
+  .editorial-primary-action,
+  .editorial-secondary-action {
+    background-image: linear-gradient(var(--editorial-signal), var(--editorial-signal));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 0%;
+    transition-property: color, background-size, border-color;
+    transition-duration: 320ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .editorial-primary-action:hover {
+    background-color: var(--editorial-ink);
+    background-size: 100% 100%;
+  }
+
+  .editorial-secondary-action:hover {
+    background-color: transparent;
+    background-size: 100% 100%;
+    color: white;
+  }
+
+  .editorial-primary-action svg,
+  .editorial-contact-email > svg {
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .editorial-primary-action:hover svg {
+    transform: translateX(5px);
+  }
+
+  .editorial-contact-email:hover > svg {
+    transform: translate(5px, -5px);
+  }
+
+  /* Projet suivant : le fond se remplit dans le sens de la navigation */
+  .project-next-case {
+    background: linear-gradient(var(--project-accent), var(--project-accent)) no-repeat 0 0 / 0% 100%;
+    transition: background-size 520ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease,
+      padding 0s;
+  }
+
+  .project-next-case:hover {
+    background-size: 100% 100%;
+    color: white;
+  }
+
+  .project-next-case > p {
+    transition: color 200ms ease;
+  }
+
+  .project-next-case:hover > p {
+    color: white;
+  }
+
+  .project-next-case > :is(span, strong, p, svg) {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+  }
+
+  .project-next-case:hover > :is(span, strong, p) {
+    transform: translateX(1.25rem);
+  }
+
+  .project-next-case:hover > svg {
+    transform: translateX(-1.25rem);
+  }
+}
+
+@media (max-width: 860px) {
+  .deviation-field {
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 560px) {
+  .capability-band-grid .spotlight-card {
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-progress,
+  .motion-curtain {
+    display: none;
+  }
+}
+
+@media print {
+  .motion-progress,
+  .motion-curtain,
+  .motion-marquee,
+  .deviation-field {
+    display: none;
+  }
+}

@@ -1,3 +1,5 @@
+import DecryptedText from "@/components/motion/react-bits/DecryptedText";
+
 type EditorialMarkerProps = {
   index: string;
   label: string;
@@ -12,7 +14,13 @@ export function EditorialMarker({
   return (
     <span className={`editorial-marker editorial-marker-${tone}`}>
       <span aria-hidden="true">{index}</span>
-      {label}
+      <DecryptedText
+        text={label}
+        animateOn="view"
+        sequential
+        speed={32}
+        characters="ABCDEFGHKLMNPRSTUVXYZ0123456789%/+"
+      />
     </span>
   );
 }
