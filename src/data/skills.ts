@@ -1,80 +1,43 @@
 /** Stack visible dans le hero — aligné sur le CV de référence. */
-export const skillsStrip = [
-  "SQL",
-  "Tableau",
-  "Excel",
-  "Python/pandas",
-  "KPI",
-  "Qualité des données",
-  "ETL",
-  "Reporting BI",
-] as const;
+export const skillsStrip = ["SQL", "Excel", "Power BI", "Python", "Tableau", "GA4"] as const;
 
 /** Bande de capacités affichée sous le hero. */
 export const capabilityBand = [
   "SQL",
-  "KPI",
-  "Reporting BI",
+  "Power BI",
   "Tableau",
-  "Python/pandas",
-  "Qualité des données",
-  "Segmentation RFM",
-  "ETL",
+  "Excel",
+  "Python",
+  "Power Query",
+  "GA4",
+  "Looker Studio",
 ] as const;
 
 export const skillsByCategory = [
   {
-    category: "Data & BI",
-    skills: [
-      "SQL (jointures, CTE, agrégations)",
-      "Data warehouse",
-      "ETL",
-      "Modélisation",
-      "Tableau",
-      "Tableaux de bord",
-      "Reporting BI",
-    ],
-    summary: "Structurer les données et restituer les KPI dans des tableaux de bord BI.",
-    projectSlugs: ["profit-leak", "renewalos"],
+    category: "Analyse de données",
+    skills: ["SQL", "Python", "Excel"],
+    summary: "Comparer les indicateurs et repérer les écarts de performance.",
+    projectSlugs: ["profit-leak", "rfm-segmentation"],
   },
   {
-    category: "Python / Excel",
-    skills: [
-      "Python/pandas",
-      "Nettoyage de données",
-      "Analyse exploratoire",
-      "Excel",
-      "Tableaux de suivi",
-    ],
-    summary: "Préparer, explorer et suivre les données.",
-    projectSlugs: ["rfm-segmentation"],
-  },
-  {
-    category: "Analyse business",
-    skills: [
-      "Besoins métier",
-      "Spécifications fonctionnelles",
-      "Qualité des données",
-      "Diagnostic business",
-      "Recommandations",
-    ],
-    summary: "Traduire les besoins métier en analyses et recommandations.",
+    category: "Visualisation et reporting",
+    skills: ["Power BI", "Tableau", "Looker Studio"],
+    summary: "Construire des tableaux de bord pour suivre les indicateurs métier.",
     projectSlugs: ["renewalos", "profit-leak"],
   },
   {
-    category: "Marketing analytics",
-    skills: [
-      "GA4",
-      "Search Console",
-      "Looker Studio",
-      "Acquisition",
-      "Conversion",
-      "CRM",
-      "Performance digitale",
-    ],
-    summary: "Analyser les parcours de conversion et segmenter la clientèle.",
-    projectSlugs: ["funnel-analysis", "rfm-segmentation"],
+    category: "Analyse web",
+    skills: ["Google Analytics 4", "Search Console"],
+    summary: "Comparer les canaux d’acquisition et repérer les abandons dans le parcours d’achat.",
+    projectSlugs: ["funnel-analysis"],
+  },
+  {
+    category: "Qualité des données",
+    skills: ["Power Query", "pandas"],
+    summary: "Nettoyer, transformer et contrôler les données avant l’analyse.",
+    projectSlugs: ["renewalos", "rfm-segmentation"],
   },
 ] as const;
 
-export const languages = ["Français courant", "Anglais courant"] as const;
+export const languages = ["Français bilingue", "Anglais bilingue"] as const;

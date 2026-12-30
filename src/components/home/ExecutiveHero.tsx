@@ -1,4 +1,4 @@
-import { ArrowRight, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { EditorialMarker } from "@/components/home/EditorialMarker";
@@ -43,6 +43,14 @@ export function ExecutiveHero() {
               Voir mes projets
               <ArrowRight aria-hidden="true" />
             </Link>
+            <a
+              href={profile.cv}
+              download
+              className="editorial-secondary-action"
+            >
+              <Download aria-hidden="true" />
+              CV (PDF)
+            </a>
             <a
               href={profile.github}
               target="_blank"

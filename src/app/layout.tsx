@@ -29,7 +29,7 @@ const newsreader = Newsreader({
 const siteTitle = `${profile.name} | ${profile.title}`;
 const siteDescription = [
   `${profile.title}. ${profile.availability.label}.`,
-  "SQL, Tableau, Excel et Python/pandas pour le suivi des KPI, la qualité des données, les flux ETL et le reporting BI.",
+  "Data Analyst à Paris. Expériences chez Eskimoz, Biofa France et Vapoa. SQL, Excel, Python, Power BI et Google Analytics 4.",
 ].join(" ");
 
 const structuredData = {
@@ -66,11 +66,11 @@ const structuredData = {
         "Looker Studio",
         "Excel",
         "Data Quality",
-        "ETL",
-        "Modélisation de données",
-        "CRM Analytics",
-        "dbt",
-        "DuckDB",
+        "Power BI",
+        "Power Query",
+        "pandas",
+        "Google Analytics 4",
+        "Search Console",
       ],
     },
   ],

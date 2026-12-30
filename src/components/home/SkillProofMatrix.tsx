@@ -28,8 +28,8 @@ export function SkillProofMatrix() {
         <EditorialMarker index="06" label="Compétences" tone="amber" />
         <h2 id="capability-proof-title">Compétences et travaux associés</h2>
         <p>
-          Quatre domaines de compétences, avec les projets portfolio qui les
-          illustrent.
+          Mes compétences en analyse de données et en marketing digital,
+          illustrées par quatre projets.
         </p>
       </header>
 
@@ -61,7 +61,7 @@ export function SkillProofMatrix() {
                   ))}
                 </ul>
                 <div>
-                  <span>Outils mobilisés</span>
+                  <span>Outils des projets</span>
                   <p>{domain.tools.join(" · ")}</p>
                 </div>
               </div>

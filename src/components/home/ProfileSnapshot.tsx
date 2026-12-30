@@ -13,12 +13,12 @@ const rows = [
   {
     index: "02",
     label: "Domaines",
-    value: "KPI · Qualité des données · ETL · Reporting BI",
+    value: "KPI · Qualité des données · Reporting BI · Analyse web",
   },
   {
     index: "03",
     label: "Outils",
-    value: "SQL · Tableau · Excel · Python/pandas",
+    value: "SQL · Power BI · Excel · Python · Tableau · GA4",
   },
   {
     index: "04",
